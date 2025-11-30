@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Registro de Encomiendas";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h3>Registro de Encomienda - Shalom</h3>
+        </div>
+        <div class="card-body">
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-success">@ViewBag.Mensaje</div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <form action="/Encomiendas/Registrar" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Remitente (DNI/RUC)</label>
+                        <input type="text" name="remitente" class="form-control" required placeholder="Ingrese DNI">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Destinatario</label>
+                        <input type="text" name="destino" class="form-control" required placeholder="Nombre o Ciudad">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Peso (KG)</label>
+                        <input type="number" name="peso" step="0.01" class="form-control" required placeholder="0.00">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Servicios Adicionales</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="seguro" value="true" id="chkSeguro">
+                            <label class="form-check-label" for="chkSeguro">Seguro de Carga (+S/15)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="fragil" value="true" id="chkFragil">
+                            <label class="form-check-label" for="chkFragil">Empaquetado Frágil (+S/10)</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-danger w-100 p-3 fw-bold">Calcular Tarifa y Registrar</button>
+            </form>
+        </div>
+    </div>
+</div>
